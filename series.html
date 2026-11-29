@@ -8,21 +8,21 @@
 <div class="toc"><div class="in"><a href="#aim">Aim</a><a href="#apparatus">Apparatus</a><a href="#theory">Theory</a><a href="#circuit">Circuit &amp; Simulation</a><a href="#procedure">Procedure</a><a href="#observations">Observations</a><a href="#calculations">Calculations</a><a href="#graph">Graph</a><a href="#result">Result</a><a href="#precautions">Precautions</a><a href="#quiz">Practice Questions</a></div></div>
 <main class="wrap">
 <section class="box" id="aim"><h2>Aim</h2><p>To determine the equivalent resistance of two or three resistors connected in series and to verify that R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>.</p></section>
-<section class="box" id="apparatus"><h2>Apparatus Required</h2><ul><li>DC voltage source (0.5–12 V)</li><li>Three resistors (10 Ω – 1000 Ω each, adjustable here)</li><li>Ammeter (in series with the resistors)</li><li>Voltmeters, one across each resistor</li><li>Connecting wires</li></ul></section>
+<section class="box" id="apparatus"><h2>Apparatus Required</h2><ul><li>DC voltage source (0.5–12 V)</li><li>Three resistors (10 Ω – 1000 Ω each, adjustable here)</li><li>Ammeter (in series with the resistors)</li><li>Voltmeter positions: across each resistor or across the whole chain (on the bench a single digital voltmeter is moved between them)</li><li>Connecting wires (red and black)</li><li>Plug key (switch) to open and close the circuit</li></ul></section>
 <section class="box" id="theory"><h2>Theory</h2>
 <p>In a series combination the resistors are joined end to end, so there is only one path. The <b>same current</b> flows through every resistor, and the source voltage is shared among them (Kirchhoff's voltage law).</p>
 <div class="eq">V = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub>, &nbsp; V<sub>k</sub> = I R<sub>k</sub></div>
 <div class="eq">R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></div>
 <p>The equivalent resistance is larger than any individual resistance, so it <b>increases</b> every time another resistor is added in series. Experimentally R<sub>eq</sub> = V / I.</p></section>
-<section class="box" id="circuit"><h2>Circuit Diagram &amp; Simulation</h2>
-<div class="sim"><div class="ctrl"><h3>Controls</h3>
+<section class="box" id="circuit"><h2>Circuit Diagram &amp; Virtual Laboratory Setup</h2>
+<div class="sim wide"><div class="ctrl"><h3>Controls</h3>
 <div class="row"><label for="vs">Applied voltage V <output id="vo"></output></label><input id="vs" type="range" min="0.5" max="12" step="0.5" value="9"></div>
 <div class="row"><label for="r1">R₁ <output id="o1"></output></label><input id="r1" type="range" min="10" max="1000" step="10" value="100"></div>
 <div class="row"><label for="r2">R₂ <output id="o2"></output></label><input id="r2" type="range" min="10" max="1000" step="10" value="200"></div>
 <div class="row"><label for="r3">R₃ <output id="o3"></output></label><input id="r3" type="range" min="10" max="1000" step="10" value="300"></div>
 <label class="chk"><input id="third" type="checkbox" checked> Connect the third resistor R₃ in series</label>
 <div class="btns"><button id="rec">Record reading</button><button id="clr" class="warn">Clear table</button></div></div>
-<div><div class="svgbox"><svg id="svg" viewBox="0 0 640 330" role="img" aria-label="Series resistor circuit"></svg></div>
+<div><div class="pair"><div class="pane"><h3>Circuit diagram</h3><div class="svgbox"><svg id="svg" viewBox="0 0 640 330" role="img" aria-label="Series resistor circuit"></svg></div></div><div class="pane"><h3>Virtual laboratory setup</h3><div class="svgbox bench"><svg id="bsvg" viewBox="0 0 640 400" role="img" aria-label="Realistic laboratory bench with power supply, resistors, digital ammeter, digital voltmeter, wires and key"></svg></div></div></div><div id="bctl"></div>
 <div class="readings"><div class="rd"><small>Voltage V</small><b id="rV"></b></div><div class="rd"><small>Current I</small><b id="rI"></b></div><div class="rd"><small>R<sub>eq</sub> (formula)</small><b id="rRq"></b></div><div class="rd"><small>R<sub>eq</sub> = V / I</small><b id="rRm"></b></div></div></div></div></section>
 <section class="box" id="procedure"><h2>Procedure</h2><ol><li>Set V and choose R₁ and R₂. Keep R₃ disconnected (untick the box).</li><li>Note the current and the voltage drop across each resistor. Press <b>Record reading</b>.</li><li>Tick <b>Connect the third resistor</b> and record again. Watch R<sub>eq</sub> rise and the current fall.</li><li>Change the resistor values and record more readings.</li><li>Check that V₁ + V₂ + V₃ equals the source voltage in each row.</li><li>Compare R<sub>eq</sub> = V/I with R₁ + R₂ + R₃.</li></ol></section>
 <section class="box" id="observations"><h2>Observations</h2><div class="tbl"><table><thead><tr><th>S.No.</th><th>V (V)</th><th>R₁ (Ω)</th><th>R₂ (Ω)</th><th>R₃ (Ω)</th><th>I (mA)</th><th>V₁ (V)</th><th>V₂ (V)</th><th>V₃ (V)</th><th>V₁+V₂+V₃ (V)</th><th>R<sub>eq</sub> = V/I (Ω)</th><th>R₁+R₂+R₃ (Ω)</th></tr></thead><tbody id="tb"></tbody></table></div></section>
@@ -33,4 +33,4 @@
 <section class="box" id="quiz"><h2>Practice Questions</h2><div id="qz"></div></section>
 </main>
 <footer>Physics Virtual Laboratory · Engineering Physics · All readings are computed live from the simulation parameters.</footer>
-<script src="common.js"></script><script src="series.js"></script></body></html>
+<script src="common.js"></script><script src="bench.js"></script><script src="series.js"></script></body></html>
