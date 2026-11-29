@@ -93,7 +93,7 @@ function renderBench(r) {
   // ammeter
   const [iv, iu] = fmtA(r.I);
   el('rect', { x: 278, y: 14, width: 170, height: 110, rx: 8, fill: 'url(#lgBake)', stroke: '#020617', 'stroke-width': 2 }, g);
-  lcd(g, 288, 26, 150, 44, (r.I < 0 ? '−' : '') + iv.replace('-', ''), iu, 'DIGITAL AMMETER (auto range)', false);
+  lcd(g, 288, 26, 150, 44, (r.I < 0 && parseFloat(iv) !== 0 ? '−' : '') + iv.replace('-', ''), iu, 'DIGITAL AMMETER (auto range)', false);
   el('text', { x: 363, y: 92, 'text-anchor': 'middle', 'font-size': 10, fill: '#cbd5e1' }, g, 'DC CURRENT');
   post(g, 312, 108, true); post(g, 414, 108, false);
   // voltmeter
@@ -229,9 +229,9 @@ function update() {
   // live trace
   if (r.on) { const tr = S.tr[S.bias], p = S.bias === 'fwd' ? [r.Vd, r.I * 1e3] : [r.Vd, r.I * 1e6], l = tr[tr.length - 1]; if (!l || Math.abs(l[0] - p[0]) > 1e-4 || Math.abs(l[1] - p[1]) > 1e-9) { tr.push(p); tr.sort((a, b) => Math.abs(a[0]) - Math.abs(b[0])); } }
   buildCircuit(); renderBench(r);
-  const [iv, iu] = fmtA(r.I); tV.textContent = r.Vd.toFixed(2) + ' V'; tI.textContent = (r.I < 0 ? '−' : '') + iv.replace('-', '') + ' ' + iu;
+  const [iv, iu] = fmtA(r.I); tV.textContent = r.Vd.toFixed(2) + ' V'; tI.textContent = (r.I < 0 && parseFloat(iv) !== 0 ? '−' : '') + iv.replace('-', '') + ' ' + iu;
   flows.forEach(p => setFlow(p, Math.abs(r.I)));
-  $('#rds').innerHTML = `<div class="rd"><small>Supply voltage</small><b>${S.Vs.toFixed(2)} V</b></div><div class="rd"><small>Diode voltage V</small><b>${r.Vd.toFixed(2)} V</b></div><div class="rd"><small>Current I</small><b>${(r.I < 0 ? '−' : '') + iv.replace('-', '')} ${iu}</b></div><div class="rd"><small>Static R = V / I</small><b>${r.on && r.I !== 0 ? fmtR(Math.abs(r.Vd / r.I)) + ' Ω' : '—'}</b></div>`;
+  $('#rds').innerHTML = `<div class="rd"><small>Supply voltage</small><b>${S.Vs.toFixed(2)} V</b></div><div class="rd"><small>Diode voltage V</small><b>${r.Vd.toFixed(2)} V</b></div><div class="rd"><small>Current I</small><b>${(r.I < 0 && parseFloat(iv) !== 0 ? '−' : '') + iv.replace('-', '')} ${iu}</b></div><div class="rd"><small>Static R = V / I</small><b>${r.on && r.I !== 0 ? fmtR(Math.abs(r.Vd / r.I)) + ' Ω' : '—'}</b></div>`;
   const m = $('#msg');
   if (S.dmg) { m.style.display = 'block'; m.className = 'bmsg bad'; m.textContent = `The ${T().name.toLowerCase()} diode carried more than its rated current (${(T().Imax * 1000).toFixed(0)} mA) and was damaged. Press "Reset experiment" or change the diode to replace it, and use a larger rheostat setting.`; }
   else if (!S.key) { m.style.display = 'block'; m.className = 'bmsg'; m.textContent = 'The plug key is open, so no current flows and both meters read zero.'; }
