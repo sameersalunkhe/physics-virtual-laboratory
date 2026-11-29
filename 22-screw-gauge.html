@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measurement of Dimensions of Objects using a Micrometer Screw Gauge | Physics Virtual Laboratory</title><meta name="description" content="Virtual micrometer screw gauge: rotate the thimble, read the sleeve and circular scales, find the zero error and measure a wire, a rod and a ball.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><div class="in"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h6l2-6 4 12 3-9 2 3h9"/></svg>Physics Virtual Laboratory</a>
+<nav><a href="index.html">Home</a><details class="menu"><summary>Experiments</summary><div class="dd"><b>Measurements</b><a href="vernier.html">1. Vernier Caliper</a><a href="screw-gauge.html" class="on">2. Micrometer Screw Gauge</a><b>Electricity and Semiconductor Physics</b><a href="ohms-law.html">3. Ohm's Law</a><a href="series.html">4. Resistance in Series</a><a href="parallel.html">5. Resistance in Parallel</a><a href="pn-diode.html">6. PN Junction Diode</a><b>Magnetism</b><a href="neutral-points.html">7. Neutral Points of a Bar Magnet</a><b>Thermal Physics</b><a href="thermal-conductivity.html">8. Thermal Conductivity (Lee’s Disc)</a><b>Optics</b><a href="optical-fibre.html">9. Numerical Aperture of an Optical Fibre</a><a href="glass-slab.html">10. Refractive Index of a Glass Slab</a></div></details></nav></div></header>
+<div class="exp-head"><div class="in"><div class="crumb"><a href="index.html">Home</a> / Experiment 2</div><h1>Experiment 2: Measurement of Dimensions of Objects using a Micrometer Screw Gauge</h1></div></div>
+<div class="toc"><div class="in"><a href="#aim">Aim</a><a href="#apparatus">Apparatus</a><a href="#theory">Theory</a><a href="#setup">Setup &amp; Simulation</a><a href="#procedure">Procedure</a><a href="#observations">Observations</a><a href="#calculations">Calculations</a><a href="#result">Result</a><a href="#precautions">Precautions</a><a href="#quiz">Practice MCQs</a><a href="#numerical">Numerical Questions</a><a href="#summary">Summary</a></div></div>
+<main class="wrap">
+<section class="box" id="aim"><h2>Aim</h2><p>To determine the pitch, least count and zero error of a micrometer screw gauge and to use it to measure the diameter of a thin wire, a small cylinder and a ball bearing.</p></section>
+<section class="box" id="apparatus"><h2>Apparatus Required</h2><ul><li>Micrometer screw gauge (pitch 0.5 mm, 50 divisions on the circular scale)</li><li>Thin metal wire</li><li>Small cylindrical rod</li><li>Ball bearing (steel ball)</li><li>Magnifying lens (the magnified view in this lab)</li></ul><p class="note">The gauge has a hidden zero error and every Reset gives new random object sizes.</p></section>
+<section class="box" id="theory"><h2>Theory</h2><p>A micrometer screw gauge converts a small linear length into a larger, easily read rotation of a screw. One full turn of the thimble moves the spindle by one <b>pitch</b>.</p>
+<div class="eq">Pitch p = distance moved by the screw / number of full rotations = 0.5 mm</div>
+<div class="eq">Least count LC = pitch / number of circular scale divisions = 0.5 mm / 50 = 0.01 mm</div>
+<p>The reading is the sum of the sleeve (linear) scale reading <b>MSR</b>, taken at the edge of the thimble in steps of 0.5 mm, and the circular scale reading, where <b>CSR</b> is the circular division in line with the index line.</p>
+<div class="eq">Observed reading = MSR + CSR × LC</div>
+<p><b>Zero error.</b> With the spindle touching the anvil the reading should be zero. If the zero of the circular scale is below the index line, the error is <b>positive</b>: ZE = + n₀ × LC. If it is above the index line and division n₀ is at the index, the error is <b>negative</b>: ZE = − (50 − n₀) × LC.</p>
+<div class="eq">Corrected reading = Observed reading − ZE</div>
+<p>Cross-section area of a wire A = π d² / 4, volume of a ball V = π d³ / 6.</p></section>
+<section class="box" id="setup"><h2>Experimental Setup &amp; Virtual Laboratory</h2>
+<div class="modes" role="group" aria-label="Mode"><button id="mG" class="on" type="button">Guided mode</button><button id="mI" type="button">Independent practice</button></div>
+<p class="note">Guided mode shows a live hint and the step-by-step procedure. Independent practice hides both, so you perform the experiment on your own.</p>
+<div class="guide guided"><b>Next step:</b> <span id="hint"></span></div>
+<div class="ctrl"><h3>Controls</h3>
+<div class="row"><label for="objSel">Object between anvil and spindle</label><select id="objSel"></select></div>
+<div class="row"><label for="cs">Thimble rotation, coarse <output id="cso"></output></label><input id="cs" type="range" min="0" max="25" step="0.5" value="0"></div>
+<div class="row"><label for="fs">Thimble rotation, fine (one turn = 0.5 mm) <output id="fso"></output></label><input id="fs" type="range" min="0" max="0.5" step="0.01" value="0"></div>
+<div class="row"><label>Quick moves</label><div class="mini"><button class="sec" data-mv="-0.5" type="button">−1 turn</button><button class="sec" data-mv="-0.01" type="button">−1 div</button><button class="sec" data-mv="0.01" type="button">+1 div</button><button class="sec" data-mv="0.5" type="button">+1 turn</button><button class="sec" id="ratchet" type="button">Turn ratchet until it clicks</button></div></div>
+<div class="row"><label for="zoom">Magnifier zoom <output id="zo"></output></label><input id="zoom" type="range" min="1.5" max="6" step="0.1" value="3"></div>
+<label class="chk"><input id="lock" type="checkbox"> Locking lever tightened (spindle cannot move)</label>
+<label class="chk guided"><input id="hl" type="checkbox"> Mark the circular division at the index line (guided help)</label>
+<div class="row guided"><label>Pitch test</label><div class="mini"><button class="sec" id="pitch" type="button">Turn thimble 4 full turns and log it</button></div></div>
+<div class="btns"><button id="rec" type="button">Record measurement</button><button id="regrip" class="sec" type="button">Measure at a new place</button><button id="reveal" class="sec" type="button">Reveal true sizes</button><button id="reset" class="warn" type="button">Reset experiment</button></div>
+<div class="toast" id="toast"></div>
+<p class="note">Drag the thimble up or down to rotate it, or use the sliders. Close the gauge with the ratchet: a gentle click stops the spindle on the object. Choose <b>None</b> to find the zero error.</p></div>
+<div class="stage"><div class="pane"><h3>Experimental diagram</h3><div class="svgbox"><svg id="dg" viewBox="0 0 520 300" role="img" aria-label="Labelled diagram of a micrometer screw gauge"></svg></div></div>
+<div class="pane"><h3>Virtual micrometer screw gauge</h3><div class="svgbox photo"><svg id="ap" viewBox="0 -50 1100 290" role="img" aria-label="Realistic micrometer screw gauge with frame, anvil, spindle, sleeve scale, thimble, ratchet and lock"><g id="inst"></g></svg></div></div></div>
+<div class="pane" style="margin-top:14px"><h3>Magnified view of the sleeve and thimble scales</h3><div class="svgbox photo"><svg id="zm" role="img" aria-label="Magnified view of the sleeve and thimble scales"></svg></div><p class="note">Read the sleeve first (the last mark visible left of the thimble edge, including half-millimetre marks below the line), then the circular division that sits on the long index line.</p></div>
+</section>
+<section class="box" id="procedure"><h2>Procedure</h2><div class="guided"><ol><li>Pitch: press <b>Turn thimble 4 full turns</b>. Read how far the thimble edge moved on the sleeve scale and enter the number of turns and the distance. Pitch = distance / turns.</li><li>Least count LC = pitch / 50 divisions = 0.01 mm.</li><li>Zero error: choose <b>None</b> and close the gauge with the ratchet until it clicks. Press <b>Record measurement</b> and read the circular division n₀ on the index line. Say whether the circular zero is below (positive) or above (negative) the index line.</li><li>Choose an object, open the gauge, place the object between the anvil and the spindle and close it with the ratchet until it clicks.</li><li>Read the MSR (last sleeve mark, in steps of 0.5 mm) and the circular scale reading CSR. Press <b>Record measurement</b> and type the numbers in the new row.</li><li>Measure at several places with <b>Measure at a new place</b>, at least three readings for each object.</li><li>The table computes the observed and corrected readings. Read the mean diameters in the result.</li></ol></div><p class="indep-note">Independent practice mode is on, so the step-by-step procedure is hidden. Switch to Guided mode to see it again.</p></section>
+<section class="box" id="observations"><h2>Observations</h2><h3>Pitch of the screw</h3><div id="pt"></div>
+<p class="note">Number of divisions on the circular scale = 50. Least count LC = pitch / 50 = 0.01 mm.</p>
+<h3>Zero error (spindle touching the anvil)</h3><div id="zt"></div>
+<h3>Measurements</h3><div id="mt"></div>
+<p class="note">Type your own readings into the yellow cells. The ✓ / ✗ column compares what you typed with the instrument at the moment you pressed Record.</p></section>
+<section class="box" id="calculations"><h2>Calculations</h2><div class="calc" id="calc"></div></section>
+
+<section class="box" id="result"><h2>Result</h2><div class="result" id="res"></div></section>
+<section class="box" id="precautions"><h2>Precautions</h2><ul><li>Always use the ratchet to close the screw. Never tighten the thimble directly onto the object.</li><li>Find the zero error before and after the measurements and apply the correction with its sign.</li><li>Rotate the screw in one direction only when reading, to avoid backlash error.</li><li>Keep the object between the flat faces of the anvil and spindle, not touching the frame.</li><li>Measure a wire at several places and in two perpendicular directions, then average.</li><li>Keep the eye perpendicular to the scale to avoid parallax.</li></ul></section>
+<section class="box" id="quiz"><h2>Practice Questions (MCQs)</h2><div id="qz"></div></section>
+<section class="box" id="numerical"><h2>Numerical Questions</h2><div id="nq"></div></section>
+<section class="box" id="summary"><h2>Summary of Your Observations</h2><div class="sumbox" id="sum"></div></section>
+</main>
+<footer><div class="who">Dr. Sameer Tanaji Salunkhe</div><div class="role">Assistant Professor, MIT Art, Design and Technology University</div><div class="copy">© 2026 Dr. Sameer Tanaji Salunkhe. All rights reserved.</div><div class="tag">Physics Virtual Laboratory · Engineering Physics</div></footer>
+<script src="common.js"></script><script src="lab.js"></script><script src="screw.js"></script></body></html>
