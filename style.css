@@ -266,3 +266,15 @@ footer .role,footer .copy{color:#e0e7ff}
 .cats .cat .xcard h2{color:var(--ink)}
 .cats .cat .xcard h2::before{display:none}
 .cats .cat .xcard p{color:var(--muted)}
+/* polish */
+.hero{padding-bottom:70px}
+.cats{margin-top:0;padding-top:30px}
+.cats .cat:first-child>h2{color:var(--ink);text-shadow:none}
+.cats .cat:first-child>h2::before{background:linear-gradient(var(--c1),var(--c2));box-shadow:none}
+.cats .cat:first-child>p{color:var(--muted)}
+.cards,.cats .cards{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+@media(min-width:620px) and (max-width:1000px){.cards,.cats .cards{grid-template-columns:repeat(2,1fr)}}
+.hero .byline{margin:2px 0 14px}
+.hero .byline b{display:block;font-size:clamp(1.05rem,2.6vw,1.45rem);color:#fde68a;text-shadow:0 0 12px #fbbf2466}
+.hero .byline span{display:block;color:#e0e7ff;font-size:.98rem}
+@media(max-width:700px){.toc{background:linear-gradient(90deg,#fff 30%,#fff0) 0 0/36px 100% no-repeat local,linear-gradient(270deg,#fff 30%,#fff0) 100% 0/36px 100% no-repeat local,linear-gradient(90deg,#8b5cf666,#8b5cf600) 0 0/28px 100% no-repeat scroll,linear-gradient(270deg,#8b5cf666,#8b5cf600) 100% 0/28px 100% no-repeat scroll,#fff}}
