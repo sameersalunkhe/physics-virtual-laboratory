@@ -30,8 +30,8 @@ function draw() {
   inst.innerHTML = '';
   const g = inst, xj = X0 + S.open * PX, xv0 = xj + S.ze * PX;
   // beam
-  el('rect', { x: 40, y: 118, width: 860, height: 47, fill: 'url(#lgSteel)', stroke: '#475569' }, g);
-  el('rect', { x: 40, y: 150, width: 860, height: 15, fill: 'rgba(255,255,255,.35)' }, g);
+  el('rect', { x: 40, y: 118, width: 890, height: 47, fill: 'url(#lgSteel)', stroke: '#475569' }, g);
+  el('rect', { x: 40, y: 150, width: 890, height: 15, fill: 'rgba(255,255,255,.35)' }, g);
   el('rect', { x: 40, y: -40, width: 30, height: 205, fill: 'url(#lgSteelH)', stroke: '#475569' }, g); // fixed jaw
   el('text', { x: 55, y: 70, 'font-size': 11, fill: '#334155', transform: 'rotate(-90 55 70)', 'text-anchor': 'middle' }, g, 'FIXED JAW');
   // object
@@ -46,12 +46,12 @@ function draw() {
   for (let m = 0; m <= 110; m++) {
     const x = X0 + m * PX, len = m % 10 === 0 ? 22 : m % 5 === 0 ? 15 : 9;
     line(g, x, 165, x, 165 - len, m % 10 === 0 ? 1.6 : 1);
-    if (m % 10 === 0) el('text', { x, y: 165 - 27, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, g, m / 10);
+    /* numerals drawn later, on top of the jaws */
   }
-  el('text', { x: 868, y: 140, 'font-size': 12, fill: '#334155', 'text-anchor': 'end' }, g, 'cm');
-  el('text', { x: 868, y: 156, 'font-size': 10, fill: '#334155', 'text-anchor': 'end' }, g, '1 division = 1 mm');
+  el('text', { x: 925, y: 140, 'font-size': 12, fill: '#334155', 'text-anchor': 'end' }, g, 'cm');
+  el('text', { x: 925, y: 156, 'font-size': 10, fill: '#334155', 'text-anchor': 'end' }, g, '1 division = 1 mm');
   // depth rod strip
-  if (xj + 250 < 880) el('rect', { x: xj + 250, y: 205, width: 880 - xj - 250, height: 7, fill: 'url(#lgSteel)', stroke: '#64748b' }, g);
+  if (xj + 250 < 910) el('rect', { x: xj + 250, y: 205, width: 910 - xj - 250, height: 7, fill: 'url(#lgSteel)', stroke: '#64748b' }, g);
   // slider
   const sl = el('g', { id: 'slider' }, g);
   el('rect', { x: xj, y: 165, width: 250, height: 72, rx: 6, fill: 'url(#lgChrome)', stroke: '#334155' }, sl);
@@ -73,7 +73,7 @@ function draw() {
   // thumb wheel and lock
   el('circle', { cx: xj + 150, cy: 238, r: 24, fill: 'url(#lgKnob)', stroke: '#334155' }, sl);
   for (let a = 0; a < 360; a += 20) { const r = a * Math.PI / 180; line(sl, xj + 150 + 16 * Math.cos(r), 238 + 16 * Math.sin(r), xj + 150 + 24 * Math.cos(r), 238 + 24 * Math.sin(r), 1.4, '#334155'); }
-  el('text', { x: xj + 150, y: 215, 'text-anchor': 'middle', 'font-size': 9, fill: '#e2e8f0' }, sl, 'THUMB');
+
   const lk = el('g', { id: 'lockknob', style: 'cursor:pointer' }, sl);
   el('circle', { cx: xj + 205, cy: 200, r: 14, fill: S.locked ? 'url(#lgRedK)' : 'url(#lgKnob)', stroke: '#334155', 'stroke-width': 2 }, lk);
   el('rect', { x: xj + 205 - 10, y: 198, width: 20, height: 4, fill: '#1e293b', transform: `rotate(${S.locked ? 90 : 20} ${xj + 205} 200)` }, lk);
@@ -81,6 +81,7 @@ function draw() {
   // drag handler
   sl.style.cursor = S.locked ? 'not-allowed' : 'grab'; sl.style.touchAction = 'none';
   lk.addEventListener('pointerdown', e => { e.stopPropagation(); $('#lock').checked = !S.locked; S.locked = !S.locked; refresh(); });
+  for (let m = 0; m <= 110; m += 10) el('text', { x: X0 + m * PX, y: 138, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a', stroke: '#f8fafc', 'stroke-width': 3, 'paint-order': 'stroke' }, g, m / 10);
   // dimension labels
   el('text', { x: 60, y: 118, 'font-size': 11, fill: '#334155' }, g, '');
   // diagram + zoom
