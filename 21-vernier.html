@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measurement of Dimensions of an Object using a Vernier Caliper | Physics Virtual Laboratory</title><meta name="description" content="Virtual vernier caliper: read the main and vernier scales, find the zero error and measure a rod, a sphere and a block.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><div class="in"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h6l2-6 4 12 3-9 2 3h9"/></svg>Physics Virtual Laboratory</a>
+<nav><a href="index.html">Home</a><details class="menu"><summary>Experiments</summary><div class="dd"><b>Measurements</b><a href="vernier.html" class="on">1. Vernier Caliper</a><a href="screw-gauge.html">2. Micrometer Screw Gauge</a><b>Electricity and Semiconductor Physics</b><a href="ohms-law.html">3. Ohm's Law</a><a href="series.html">4. Resistance in Series</a><a href="parallel.html">5. Resistance in Parallel</a><a href="pn-diode.html">6. PN Junction Diode</a><b>Magnetism</b><a href="neutral-points.html">7. Neutral Points of a Bar Magnet</a><b>Thermal Physics</b><a href="thermal-conductivity.html">8. Thermal Conductivity (Lee’s Disc)</a><b>Optics</b><a href="optical-fibre.html">9. Numerical Aperture of an Optical Fibre</a><a href="glass-slab.html">10. Refractive Index of a Glass Slab</a></div></details></nav></div></header>
+<div class="exp-head"><div class="in"><div class="crumb"><a href="index.html">Home</a> / Experiment 1</div><h1>Experiment 1: Measurement of Dimensions of an Object using a Vernier Caliper</h1></div></div>
+<div class="toc"><div class="in"><a href="#aim">Aim</a><a href="#apparatus">Apparatus</a><a href="#theory">Theory</a><a href="#setup">Setup &amp; Simulation</a><a href="#procedure">Procedure</a><a href="#observations">Observations</a><a href="#calculations">Calculations</a><a href="#result">Result</a><a href="#precautions">Precautions</a><a href="#quiz">Practice MCQs</a><a href="#numerical">Numerical Questions</a><a href="#summary">Summary</a></div></div>
+<main class="wrap">
+<section class="box" id="aim"><h2>Aim</h2><p>To determine the least count and the zero error of a vernier caliper and to use it to measure the dimensions of a cylindrical rod, a sphere and a rectangular block.</p></section>
+<section class="box" id="apparatus"><h2>Apparatus Required</h2><ul><li>Vernier caliper (1 main scale division = 1 mm, 10 vernier divisions = 9 mm)</li><li>Cylindrical rod</li><li>Solid sphere (ball)</li><li>Rectangular block</li><li>Magnifying lens (the magnified view in this lab)</li></ul><p class="note">In this virtual lab the caliper has a hidden zero error. The objects have different random sizes every time you press Reset, so every student gets their own readings.</p></section>
+<section class="box" id="theory"><h2>Theory</h2><p>A vernier caliper measures lengths more finely than the main scale alone. The main scale is divided in millimetres. A sliding vernier scale has <b>n</b> divisions that together equal <b>(n − 1)</b> main scale divisions.</p>
+<div class="eq">n × VSD = (n − 1) × MSD &nbsp;⇒&nbsp; 1 VSD = (n − 1)/n × MSD</div>
+<p>The <b>least count</b> (vernier constant) is the difference between one main scale division and one vernier scale division:</p>
+<div class="eq">LC = 1 MSD − 1 VSD = 1 MSD / n = 1 mm / 10 = 0.1 mm = 0.01 cm</div>
+<p>To read the caliper, note the main scale reading <b>MSR</b> just to the left of the vernier zero, then find the vernier division <b>n</b> that lines up exactly with some main scale division.</p>
+<div class="eq">Observed reading = MSR + n × LC</div>
+<p><b>Zero error.</b> With the jaws closed, the vernier zero should coincide with the main zero. If it lies to the right, the zero error is <b>positive</b>: ZE = + n₀ × LC. If it lies to the left, the zero error is <b>negative</b>: ZE = − (10 − n₀) × LC, where n₀ is the vernier division that coincides.</p>
+<div class="eq">Corrected reading = Observed reading − ZE &nbsp;&nbsp; (zero correction = − ZE)</div>
+<p>Volume of a cylinder V = π d² l / 4, of a sphere V = π d³ / 6, of a block V = l × b × t.</p></section>
+<section class="box" id="setup"><h2>Experimental Setup &amp; Virtual Laboratory</h2>
+<div class="modes" role="group" aria-label="Mode"><button id="mG" class="on" type="button">Guided mode</button><button id="mI" type="button">Independent practice</button></div>
+<p class="note">Guided mode shows a live hint and the step-by-step procedure. Independent practice hides both, so you perform the experiment on your own.</p>
+<div class="guide guided"><b>Next step:</b> <span id="hint"></span></div>
+<div class="ctrl"><h3>Controls</h3>
+<div class="row"><label for="objSel">Object between the jaws</label><select id="objSel"></select></div>
+<div class="row"><label for="jaw">Movable jaw opening <output id="jawo"></output></label><input id="jaw" type="range" min="0" max="80" step="0.05" value="0"></div>
+<div class="row"><label>Fine movement</label><div class="mini"><button class="sec" data-mv="-1" type="button">−1 mm</button><button class="sec" data-mv="-0.1" type="button">−0.1</button><button class="sec" data-mv="0.1" type="button">+0.1</button><button class="sec" data-mv="1" type="button">+1 mm</button><button class="sec" id="close" type="button">Close jaws</button></div></div>
+<div class="row"><label for="zoom">Magnifier zoom <output id="zo"></output></label><input id="zoom" type="range" min="1.5" max="6" step="0.1" value="3"></div>
+<label class="chk"><input id="lock" type="checkbox"> Locking screw tightened (jaw cannot move)</label>
+<label class="chk guided"><input id="hl" type="checkbox"> Mark the coinciding vernier division (guided help)</label>
+<div class="btns"><button id="rec" type="button">Record measurement</button><button id="regrip" class="sec" type="button">Grip object at a new place</button><button id="reveal" class="sec" type="button">Reveal true sizes</button><button id="reset" class="warn" type="button">Reset experiment</button></div>
+<div class="toast" id="toast"></div>
+<p class="note">Drag the movable jaw on the caliper, or use the slider. Select <b>None</b> and close the jaws to find the zero error. The jaw stops when it touches the object.</p></div>
+<div class="stage"><div class="pane"><h3>Experimental diagram</h3><div class="svgbox"><svg id="dg" viewBox="0 0 520 300" role="img" aria-label="Labelled diagram of a vernier caliper measuring an object"></svg></div></div>
+<div class="pane"><h3>Virtual vernier caliper</h3><div class="svgbox photo"><svg id="ap" viewBox="0 -60 900 330" role="img" aria-label="Realistic vernier caliper with main scale, vernier scale, jaws, locking screw and depth rod"><g id="inst"></g></svg></div></div></div>
+<div class="pane" style="margin-top:14px"><h3>Magnified view of the scales</h3><div class="svgbox photo"><svg id="zm" role="img" aria-label="Magnified view of the vernier and main scales"></svg></div><p class="note">The magnifier follows the vernier zero. Look for the vernier line that is exactly in line with a main scale line.</p></div>
+</section>
+<section class="box" id="procedure"><h2>Procedure</h2><div class="guided"><ol><li>Find the least count: 1 MSD = 1 mm and 10 VSD = 9 mm, so LC = 0.1 mm.</li><li>Choose <b>None</b> and close the jaws completely. In the magnified view, check whether the vernier zero sits on the main zero. Press <b>Record measurement</b> to add a zero error row, then enter the coinciding vernier division n₀ and say on which side of the main zero the vernier zero lies.</li><li>Choose an object and a dimension (for example rod diameter). Open the jaws, then close them gently so that they just touch the object.</li><li>Read the main scale reading (MSR): the last main scale mm mark to the left of the vernier zero.</li><li>Find the vernier division n that coincides with a main scale line. Press <b>Record measurement</b> and type MSR and n into the new row.</li><li>The table computes VSR = n × LC, the observed reading and the corrected reading.</li><li>Press <b>Grip object at a new place</b> and repeat to get at least three readings for each dimension.</li><li>Repeat for the other objects and dimensions, then read the mean values and the result below.</li></ol></div><p class="indep-note">Independent practice mode is on, so the step-by-step procedure is hidden. Switch to Guided mode to see it again.</p></section>
+<section class="box" id="observations"><h2>Observations</h2><h3>Least count</h3><p class="note">1 MSD = 1 mm &nbsp;·&nbsp; 10 VSD = 9 mm &nbsp;·&nbsp; <b>LC = 0.1 mm = 0.01 cm</b></p>
+<h3>Zero error (jaws closed, no object)</h3><div id="zt"></div>
+<h3>Measurements</h3><div id="mt"></div>
+<p class="note">Type your own readings into the yellow cells. The ✓ / ✗ column compares what you typed with the instrument at the moment you pressed Record.</p></section>
+<section class="box" id="calculations"><h2>Calculations</h2><div class="calc" id="calc"></div></section>
+
+<section class="box" id="result"><h2>Result</h2><div class="result" id="res"></div></section>
+<section class="box" id="precautions"><h2>Precautions</h2><ul><li>Check the zero error every time before using the caliper and apply the correction with its proper sign.</li><li>Close the jaws gently on the object. Squeezing damages the object and the jaws.</li><li>Keep the eye vertically above the scale line you read, to avoid parallax error.</li><li>Take each measurement at three different places on the object and average.</li><li>Do not tighten the locking screw too hard and never use the jaws to measure hot objects.</li><li>Make sure the object is held square between the jaws, not tilted.</li></ul></section>
+<section class="box" id="quiz"><h2>Practice Questions (MCQs)</h2><div id="qz"></div></section>
+<section class="box" id="numerical"><h2>Numerical Questions</h2><div id="nq"></div></section>
+<section class="box" id="summary"><h2>Summary of Your Observations</h2><div class="sumbox" id="sum"></div></section>
+</main>
+<footer><div class="who">Dr. Sameer Tanaji Salunkhe</div><div class="role">Assistant Professor, MIT Art, Design and Technology University</div><div class="copy">© 2026 Dr. Sameer Tanaji Salunkhe. All rights reserved.</div><div class="tag">Physics Virtual Laboratory · Engineering Physics</div></footer>
+<script src="common.js"></script><script src="lab.js"></script><script src="vernier.js"></script></body></html>
