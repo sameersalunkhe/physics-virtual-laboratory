@@ -4,6 +4,8 @@ let rows = [];
 const vs = $('#vs'), rs = $('#rs');
 const svg = $('#svg');
 let flows = {}, tV, tI;
+const Veff = () => BS.on ? +vs.value : 0;
+const okConn = () => BS.on && BS.conn === 'ok';
 
 function buildCircuit() {
   svg.innerHTML = '';
@@ -36,10 +38,12 @@ function regress(pts) { // fit V = a I + b
 }
 
 function update() {
-  const V = +vs.value, R = +rs.value, I = V / R;
+  const Vs = +vs.value, V = Veff(), R = +rs.value, I = V / R;
   $('#vo').textContent = V.toFixed(1) + ' V'; $('#ro').textContent = fmtOhm(R);
   $('#rV').textContent = fmtV(V); $('#rR').textContent = fmtOhm(R); $('#rI').textContent = fmtI(I);
   $('#rVI').textContent = V > 0 ? (V / I).toFixed(1) + ' Ω' : '—';
+  Bench.diagramKey(svg, 60, 136, 50);
+  Bench.render('ohm', { Vs, V, R, I });
   tV.textContent = fmtV(V); tI.textContent = fmtI(I);
   Object.values(flows).forEach(p => setFlow(p, I));
   drawTable(); drawCalc(); drawGraph(); drawResult();
@@ -55,7 +59,7 @@ function drawTable() {
 function drawCalc() {
   const R = +rs.value, c = $('#calc');
   const f = regress(rows);
-  const live = `<div class="eq"><small>Ohm's law at the live setting</small>I = V/R = ${(+vs.value).toFixed(2)} V / ${R} Ω = ${fmtI(+vs.value / R)}</div>`;
+  const live = `<div class="eq"><small>Ohm's law at the live setting</small>I = V/R = ${Veff().toFixed(2)} V / ${R} Ω = ${fmtI(Veff() / R)}</div>`;
   if (!f) { c.innerHTML = live + '<div class="eq"><small>Slope of V–I graph</small>Record at least two readings at different voltages.</div>'; return; }
   const mean = rows.filter(r => r.I > 0).reduce((s, r) => s + r.V / r.I, 0) / rows.filter(r => r.I > 0).length;
   const dev = Math.abs(f.a - R) / R * 100;
@@ -89,7 +93,7 @@ function drawGraph() {
     x.beginPath(); x.moveTo(sx(0), sy(f.b)); x.lineTo(sx(Imax), sy(f.a * Imax / 1000 + f.b)); x.stroke(); x.lineWidth = 1;
   }
   rows.forEach(r => { x.fillStyle = '#1d4ed8'; x.beginPath(); x.arc(sx(r.I * 1000), sy(r.V), 5, 0, 7); x.fill(); });
-  const V = +vs.value, I = V / R * 1000;
+  const V = Veff(), I = V / R * 1000;
   x.setLineDash([4, 4]); x.strokeStyle = '#f59e0b'; x.beginPath(); x.moveTo(sx(I), sy(V)); x.lineTo(sx(I), T + ph); x.moveTo(sx(I), sy(V)); x.lineTo(L, sy(V)); x.stroke(); x.setLineDash([]);
   x.lineWidth = 3; x.beginPath(); x.arc(sx(I), sy(V), 7, 0, 7); x.stroke(); x.lineWidth = 1;
 }
@@ -102,20 +106,22 @@ function drawResult() {
 }
 
 function record() {
+  if (!okConn()) { toast($('#toast'), BS.on ? 'Fix the meter connections first: the ammeter must be in series and the voltmeter across the resistor.' : 'The key is open, so there is no current. Close the key before recording.'); return false; }
   const V = +vs.value, R = +rs.value;
   let Vm = V, Im = V / R;
   if ($('#noise').checked && V > 0) { // simulated instrument error, uniform ±0.5 %
     Vm = V * (1 + (Math.random() - .5) * 0.01); Im = Im * (1 + (Math.random() - .5) * 0.01);
   }
   rows.push({ V: +Vm.toFixed(2), I: +Im.toFixed(6) });
-  update();
+  update(); return true;
 }
 rs.addEventListener('input', () => { if (rows.length) { rows = []; toast($('#toast'), 'Resistance changed, so the observation table was cleared. Ohm\'s law needs a constant R.'); } update(); });
 vs.addEventListener('input', update);
 $('#rec').onclick = record;
 $('#clr').onclick = () => { rows = []; update(); };
-$('#sweep').onclick = () => { rows = []; for (let v = 1; v <= 10; v++) { vs.value = v; record(); } update(); };
+$('#sweep').onclick = () => { if (!okConn()) { record(); return; } rows = []; for (let v = 1; v <= 10; v++) { vs.value = v; record(); } update(); };
 window.addEventListener('resize', drawGraph);
+Bench.init({ type: 'ohm', reset: () => { rows = []; } });
 buildCircuit(); update();
 initQuiz($('#qz'), [
   { q: "Ohm's law states that, at constant temperature, the current through a conductor is…", o: ['inversely proportional to the voltage', 'directly proportional to the voltage', 'independent of the voltage', 'proportional to the square of the voltage'], a: 1, e: 'I ∝ V when temperature and other physical conditions are constant, so V/I = R is constant.' },
