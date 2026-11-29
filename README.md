@@ -3,11 +3,27 @@
 Interactive browser-based physics lab for undergraduate engineering physics students. No build step, no dependencies: plain HTML, CSS and JavaScript.
 
 ## Experiments
-1. `ohms-law.html` + `ohm.js`: verification of Ohm's law (live V-I graph, slope = R)
-2. `parallel.html` + `parallel.js`: equivalent resistance, parallel combination
-3. `series.html` + `series.js`: equivalent resistance, series combination
+Measurements
+1. `vernier.html` + `vernier.js`: vernier caliper (zero error, coincidence, zoom)
+2. `screw-gauge.html` + `screw.js`: micrometer screw gauge
 
-Shared code: `common.js` (circuit symbols, charts, quiz engine), `bench.js` (realistic lab bench: power supply, colour-banded resistors, digital meters, wires, key) and `style.css` (theme).
+Electricity and Semiconductor Physics
+3. `ohms-law.html` + `ohm.js`: verification of Ohm's law (live V-I graph, slope = R)
+4. `series.html` + `series.js`: resistors in series
+5. `parallel.html` + `parallel.js`: resistors in parallel
+6. `pn-diode.html` + `diode.js`: PN diode, forward and reverse V-I, static and dynamic resistance
+
+Magnetism
+7. `neutral-points.html` + `neutral.js`: neutral points of a bar magnet with a compass
+
+Thermal Physics
+8. `thermal-conductivity.html` + `thermal.js`: Lee's disc, steam chamber, stopwatch, cooling curve
+
+Optics
+9. `optical-fibre.html` + `fibre.js`: numerical aperture of a step-index fibre
+10. `glass-slab.html` + `slab.js`: refractive index of a glass slab (pins, protractor, lateral shift)
+
+Shared code for experiments 1, 2 and 6-10: `lab.js` (guided/independent toggle, editable tables, numerical questions, plots, drag and zoom helpers). Shared code for the circuit experiments: `common.js` (circuit symbols, charts, quiz engine), `bench.js` (realistic lab bench: power supply, colour-banded resistors, digital meters, wires, key) and `style.css` (theme).
 
 ## Run locally
 Open `index.html` in a browser.
@@ -31,3 +47,8 @@ Each experiment shows the conventional circuit diagram (left) beside a realistic
 - Resistor colour bands are the standard 4-band code computed from the resistor value (`bands()` in `bench.js`).
 - Ohm's law has a meter-connection selector that demonstrates wrong connections (ammeter in parallel, voltmeter in series). Parallel and series have selectors for the ammeter and voltmeter positions.
 - Drag-and-drop wiring is not included: wires are drawn automatically from the selected connection.
+
+## Notes on the newer experiments
+- Every value in the tables and calculations comes from the simulation state; the student types the readings and a check column compares them with the instrument.
+- Hidden parameters (specimen, magnet, fibre, slab index) are randomised on reset and can be revealed at the end.
+- Simplifications: the fibre experiment uses an LED source (no laser), and new experiments do not use drag-and-drop wiring. Lee's disc temperatures are read on digital thermometers.
