@@ -4,12 +4,12 @@ let rows = [], flows = [], texts = {};
 const svg = $('#svg'), BX = [250, 390, 530];
 
 function sim() {
-  const V = +$('#vs').value, n = $('#third').checked ? 3 : 2;
+  const Vs = +$('#vs').value, V = BS.on ? Vs : 0, n = $('#third').checked ? 3 : 2;
   const R = ids.map(i => +$('#' + i).value);
   const I = R.map((r, k) => k < n ? V / r : 0);
   const It = I.reduce((a, b) => a + b, 0);
   const Req = 1 / R.slice(0, n).reduce((s, r) => s + 1 / r, 0);
-  return { V, n, R, I, It, Req, Rm: It > 0 ? V / It : Req };
+  return { Vs, V, n, R, I, It, Req, Rm: It > 0 ? V / It : Req };
 }
 const eqN = (R, k) => 1 / R.slice(0, k).reduce((s, r) => s + 1 / r, 0);
 
@@ -70,6 +70,8 @@ function update() {
   texts.vv.textContent = fmtV(s.V); texts.at.textContent = fmtI(s.It);
   for (let k = 0; k < s.n; k++) { texts['a' + k].textContent = fmtI(s.I[k]); texts['r' + k].textContent = `V = ${s.V.toFixed(2)} V`; }
   flows.forEach(([p, f]) => setFlow(p, f()));
+  Bench.diagramKey(svg, 70, 136, 50);
+  Bench.render('par', { Vs: s.Vs, V: s.V, n: s.n, R: s.R, I: s.I, It: s.It });
   table(); calc(); charts(s); result(s);
 }
 
@@ -112,6 +114,7 @@ function result(s) {
 }
 
 function record() {
+  if (!BS.on) { alert('The key is open, so no current flows. Close the key before recording a reading.'); return; }
   const s = sim();
   rows.push({ V: s.V, R: s.R.slice(), I: s.I.slice(), n: s.n, It: s.It, Rm: s.Rm, Req: s.Req }); update();
 }
@@ -119,6 +122,7 @@ function record() {
 $('#third').addEventListener('change', update);
 $('#rec').onclick = record; $('#clr').onclick = () => { rows = []; update(); };
 window.addEventListener('resize', () => charts(sim()));
+Bench.init({ type: 'par', reset: () => { rows = []; } });
 update();
 initQuiz($('#qz'), [
   { q: 'Two 10 Ω resistors are connected in parallel. The equivalent resistance is…', o: ['20 Ω', '10 Ω', '5 Ω', '2.5 Ω'], a: 2, e: '1/R = 1/10 + 1/10 = 1/5, so R = 5 Ω.' },
