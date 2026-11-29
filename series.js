@@ -4,11 +4,11 @@ let rows = [], flows = [], texts = {};
 const svg = $('#svg'), XS = [190, 340, 490];
 
 function sim() {
-  const V = +$('#vs').value, n = $('#third').checked ? 3 : 2;
+  const Vs = +$('#vs').value, V = BS.on ? Vs : 0, n = $('#third').checked ? 3 : 2;
   const R = ids.map(i => +$('#' + i).value);
   const Rq = R.slice(0, n).reduce((a, b) => a + b, 0);
   const I = V / Rq, Vd = R.map((r, k) => k < n ? I * r : 0);
-  return { V, n, R, Rq, I, Vd, Rm: V / I };
+  return { Vs, V, n, R, Rq, I, Vd, Rm: I > 0 ? V / I : Rq };
 }
 const sumN = (R, k) => R.slice(0, k).reduce((a, b) => a + b, 0);
 
@@ -61,6 +61,8 @@ function update() {
   texts.a.textContent = fmtI(s.I);
   for (let k = 0; k < s.n; k++) texts['v' + k].textContent = fmtV(s.Vd[k]);
   flows.forEach(p => setFlow(p, s.I));
+  Bench.diagramKey(svg, 70, 136, 50);
+  Bench.render('ser', { Vs: s.Vs, V: s.V, n: s.n, R: s.R, I: s.I, Vd: s.Vd });
   table(); calc(s); charts(s); result(s);
 }
 
@@ -96,11 +98,12 @@ function result(s) {
   $('#res').innerHTML = t;
 }
 
-function record() { const s = sim(); rows.push({ V: s.V, R: s.R.slice(), n: s.n, I: s.I, Vd: s.Vd.slice(), Rm: s.Rm, Rq: s.Rq }); update(); }
+function record() { if (!BS.on) { alert('The key is open, so no current flows. Close the key before recording a reading.'); return; } const s = sim(); rows.push({ V: s.V, R: s.R.slice(), n: s.n, I: s.I, Vd: s.Vd.slice(), Rm: s.Rm, Rq: s.Rq }); update(); }
 ['vs', 'r1', 'r2', 'r3', 'third'].forEach(i => $('#' + i).addEventListener('input', update));
 $('#third').addEventListener('change', update);
 $('#rec').onclick = record; $('#clr').onclick = () => { rows = []; update(); };
 window.addEventListener('resize', () => charts(sim()));
+Bench.init({ type: 'ser', reset: () => { rows = []; } });
 update();
 initQuiz($('#qz'), [
   { q: 'Three resistors of 10 Ω, 20 Ω and 30 Ω are connected in series. R_eq is…', o: ['5.45 Ω', '20 Ω', '60 Ω', '6000 Ω'], a: 2, e: 'In series the resistances add: 10 + 20 + 30 = 60 Ω.' },
